@@ -1,0 +1,1110 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>あんけーと</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@700;900&family=DotGothic16&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: yellow sunburst backdrop, navy-outlined cards with hard shadows, a navy "studio" stage holding 2-3 coloured option panels; bet buttons run in one horizontal row */
+:root{
+  --bg:#FFD93D; --ray:#FFE87A; --surface:#FFFDF2; --soft:#FFF1B8; --ink:#1B1440; --muted:#5E5780; --edge:#1B1440; --rule:#E9D98A;
+  --accent:#6C3CE9; --accent-ink:#FFFFFF; --heart:#FF3D6E; --gold:#FFD93D;
+  --pill-bg:#1B1440; --pill-ink:#FFD93D; --title:#FFFFFF; --title-stroke:#1B1440; --shadow:#1B1440;
+  --a:#FF8A1F; --a-ink:#1B1440; --b:#2F6BFF; --b-ink:#FFFFFF; --c:#12B76A; --c-ink:#1B1440;
+  --stage:#14103A; --stage-glow:#3A2F9A; --stage-line:#2B2565; --stage-ink:#FFFFFF; --stage-dim:#B7B0E6;
+  --stage-a:#FF9A3D; --stage-b:#6C9BFF; --stage-c:#2FDB94; --num:#FFE15A; --burst:#FF3B3B;
+  --ok:#0E8F55; --bad:#D6264B; --warn-bg:#FFF1B8;
+  --font-body:'Noto Sans JP','Hiragino Sans','Yu Gothic',Meiryo,system-ui,sans-serif;
+  --font-title:'Zen Maru Gothic','Noto Sans JP','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+  --font-btn:'Zen Maru Gothic','Noto Sans JP','Hiragino Maru Gothic ProN','Hiragino Sans','Yu Gothic',sans-serif;
+  --font-dot:'DotGothic16','Noto Sans JP','Hiragino Sans',monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1A1238; --ray:#241A4C; --surface:#2A2058; --soft:#352A6B; --ink:#FFF4C7; --muted:#BDB4EE; --edge:#FFD93D; --rule:#4A3E88;
+    --accent:#A78BFF; --accent-ink:#1B1440; --heart:#FF5C86; --pill-bg:#FFD93D; --pill-ink:#1B1440; --title:#FFD93D; --title-stroke:#0A0620; --shadow:#0A0620;
+    --a:#FF9A3D; --b:#5C93FF; --c:#2FDB94; --ok:#52D19A; --bad:#FF8AA3; --warn-bg:#352A6B; --stage:#0C0828;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1A1238; --ray:#241A4C; --surface:#2A2058; --soft:#352A6B; --ink:#FFF4C7; --muted:#BDB4EE; --edge:#FFD93D; --rule:#4A3E88;
+  --accent:#A78BFF; --accent-ink:#1B1440; --heart:#FF5C86; --pill-bg:#FFD93D; --pill-ink:#1B1440; --title:#FFD93D; --title-stroke:#0A0620; --shadow:#0A0620;
+  --a:#FF9A3D; --b:#5C93FF; --c:#2FDB94; --ok:#52D19A; --bad:#FF8AA3; --warn-bg:#352A6B; --stage:#0C0828;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+td.q{min-width:9em}
+body{
+  background-color:var(--bg);
+  background-image:repeating-conic-gradient(from -3.75deg at 50% -8%, var(--ray) 0 7.5deg, transparent 7.5deg 15deg);
+  background-size:100% 900px; background-repeat:no-repeat;
+  color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.65;
+  padding-block:22px 56px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:980px; margin-inline:auto; display:grid; gap:16px; min-width:0}
+.top{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap}
+.eyebrow{display:inline-block; margin:0 0 6px; padding:1px 12px; border-radius:999px; background:var(--pill-bg); color:var(--pill-ink); font-size:.75rem; font-weight:700; letter-spacing:.08em}
+h1{margin:0; font-family:var(--font-title); font-weight:900; font-size:clamp(1.9rem,7vw,3rem); line-height:1.15; color:var(--title);
+  -webkit-text-stroke:3px var(--title-stroke); paint-order:stroke fill; letter-spacing:.02em}
+h2{margin:0 0 10px; font-size:1.05rem; font-weight:900}
+h2 small{font-weight:500; color:var(--muted); margin-left:6px}
+.topr{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.note{border:3px solid var(--edge); background:var(--warn-bg); border-radius:12px; padding:10px 14px; font-weight:500}
+.testbar{background:var(--warn-bg)}
+
+/* controls */
+.btn{font:inherit; font-family:var(--font-btn); font-weight:900; min-height:46px; padding:8px 20px; border-radius:12px; cursor:pointer; color:var(--ink);
+  background:var(--surface); border:3px solid var(--edge); box-shadow:0 4px 0 var(--shadow); transition:transform .08s, box-shadow .08s}
+.btn:active:not(:disabled){transform:translateY(3px); box-shadow:0 1px 0 var(--shadow)}
+.btn.primary{background:var(--accent); color:var(--accent-ink)}
+.btn.small{min-height:36px; padding:4px 14px; font-size:.85rem; box-shadow:0 3px 0 var(--shadow)}
+.btn.danger{background:var(--bad); color:#fff}
+.btn:disabled{opacity:.5; cursor:default; box-shadow:0 4px 0 var(--shadow)}
+input:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent); outline-offset:3px}
+label{display:block; margin-bottom:4px; font-weight:700; font-size:.9rem}
+input[type=number],input[type=text],select{width:100%; min-height:44px; padding:8px 12px; font:inherit; color:var(--ink); background:var(--soft); border:2px solid var(--edge); border-radius:10px}
+.msg{margin:0; min-height:1.4em; font-size:.9rem; font-weight:500}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+.hint{margin:0; font-size:.85rem; color:var(--muted)}
+.card{background:var(--surface); border:3px solid var(--edge); border-radius:16px; box-shadow:0 5px 0 var(--shadow); padding:16px clamp(14px,3vw,22px); min-width:0}
+.row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+.stack{display:grid; gap:14px}
+
+/* stage */
+.stage{position:relative; overflow:hidden; color:var(--stage-ink); border:4px solid var(--edge); border-radius:18px; box-shadow:inset 0 0 0 3px var(--gold), 0 6px 0 var(--shadow);
+  background:radial-gradient(ellipse at 50% -10%, var(--stage-glow) 0%, var(--stage) 62%);
+  padding:18px clamp(12px,3vw,28px) 22px; display:grid; gap:14px}
+.fx{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3}
+.st-top{display:flex; justify-content:space-between; gap:10px; font-size:.78rem; font-weight:700; letter-spacing:.14em}
+.st-round{background:var(--gold); color:#1B1440; border-radius:999px; padding:0 12px}
+.st-state{color:var(--stage-dim)}
+.st-q{margin:0; font-family:var(--font-body); font-weight:900; font-size:clamp(1.15rem,3.6vw,1.8rem); line-height:1.4; text-wrap:balance; min-height:1.4em}
+.duel{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,2vw,14px); padding-top:10px}
+.duel.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{position:relative; border:3px solid var(--oc); border-radius:14px; padding:14px clamp(8px,2vw,14px) 12px; display:grid; gap:6px; min-width:0; --oc:var(--stage-a); --oc-ink:#1B1440;
+  background:color-mix(in srgb, var(--oc) 16%, var(--stage)); transition:opacity .35s, box-shadow .35s, border-color .35s}
+.opt[data-s="B"]{--oc:var(--stage-b)}
+.opt[data-s="C"]{--oc:var(--stage-c)}
+.otag{display:flex; align-items:center; gap:8px; min-width:0}
+.letter{width:1.8rem; height:1.8rem; display:grid; place-items:center; border-radius:50%; background:var(--oc); color:var(--oc-ink); font-weight:900; flex:none}
+.olab{font-family:var(--font-btn); font-weight:900; font-size:clamp(.9rem,2.6vw,1.1rem); min-width:0; overflow-wrap:anywhere; line-height:1.3}
+.opct{font-family:var(--font-dot); font-size:clamp(2.3rem,9vw,4.6rem); line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; color:var(--num)}
+.duel.n3 .opct{font-size:clamp(1.7rem,6.6vw,3.7rem)}
+.pu{font-size:.45em; margin-left:.1em; color:var(--stage-dim)}
+.bar{position:relative; height:12px; border-radius:7px; background:#0A0724; border:2px solid var(--stage-line)}
+.fill{position:absolute; inset:0 auto 0 0; width:0; border-radius:5px; background:var(--oc)}
+.m100{position:absolute; right:-2px; top:-5px; bottom:-5px; width:3px; background:#fff; border-radius:2px}
+.opt.over .fill{background:var(--burst)}
+.opt.over .opct{color:var(--burst)}
+.stamp{position:absolute; left:50%; top:-14px; transform:translateX(-50%); font-weight:900; letter-spacing:.08em; font-size:.8rem; padding:1px 12px; border-radius:999px; display:none; white-space:nowrap; border:2px solid var(--edge)}
+.opt.win{border-color:#fff; box-shadow:0 0 0 3px var(--gold), 0 0 40px color-mix(in srgb, var(--gold) 55%, transparent)}
+.opt.win .stamp{display:block; background:var(--gold); color:#1B1440}
+.opt.lose{opacity:.5}
+.opt.lose .stamp{display:block; background:#CFC9F5; color:#1B1440}
+.opt.burst{opacity:.95}
+.opt.burst .stamp{display:block; background:var(--burst); color:#fff}
+.opt.burst.flash{animation:flash .45s 2}
+.stage.shake{animation:shake .5s}
+.callout{min-height:1.6rem; display:flex; align-items:center}
+.cchip{background:var(--gold); color:#1B1500; font-weight:700; border-radius:999px; padding:2px 14px}
+.st-msg{color:var(--stage-dim); font-size:.9rem; font-weight:500}
+@keyframes flash{0%,100%{box-shadow:none} 50%{box-shadow:0 0 0 4px var(--burst), 0 0 44px var(--burst)}}
+@keyframes shake{0%,100%{transform:none} 15%{transform:translate(-7px,3px)} 35%{transform:translate(6px,-4px)} 55%{transform:translate(-4px,2px)} 75%{transform:translate(3px,-2px)}}
+@keyframes crack{0%{transform:scale(1.4)} 30%{transform:scale(.8) rotate(-12deg)} 60%{transform:scale(1.1) rotate(8deg)} 100%{transform:none}}
+
+/* round tracker, hearts, chips */
+.track{display:flex; gap:6px}
+.track i{flex:1; height:12px; border-radius:7px; background:var(--soft); border:2px solid var(--edge)}
+.track i.done{background:var(--accent)}
+.track i.now{background:var(--gold)}
+.hearts{display:inline-flex; align-items:center; gap:3px; vertical-align:middle}
+.heart{display:inline-flex; width:28px; height:28px}
+.heart svg{width:100%; height:100%}
+.heart path{fill:var(--soft); stroke:var(--edge); stroke-width:1.8; stroke-linejoin:round}
+.heart.on path{fill:var(--heart)}
+.heart.lost{animation:crack .7s ease-out}
+.pips{display:flex; align-items:center; gap:5px; flex-wrap:wrap}
+.pip{width:16px; height:16px; border-radius:50%; border:2px solid var(--edge); background:var(--soft)}
+.pip.on.coin{background:var(--gold); box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.stat{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-weight:700}
+.stat b{font-variant-numeric:tabular-nums}
+.statbar{display:flex; flex-wrap:wrap; gap:8px 28px; align-items:center}
+
+/* bet panel: option buttons in one row, then count + confirm in one row */
+.choices{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,2vw,12px)}
+.choices.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice{position:relative; font:inherit; font-family:var(--font-btn); border:3px solid var(--edge); border-radius:14px; box-shadow:0 5px 0 var(--shadow); cursor:pointer; min-width:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; text-align:center; padding:10px 6px 12px; min-height:92px;
+  transition:transform .1s, box-shadow .1s, opacity .1s}
+.choice[data-s="A"]{background:var(--a); color:var(--a-ink)}
+.choice[data-s="B"]{background:var(--b); color:var(--b-ink)}
+.choice[data-s="C"]{background:var(--c); color:var(--c-ink)}
+.choice .lt{width:2rem; height:2rem; border-radius:50%; display:grid; place-items:center; font-weight:900; background:#fff; color:#1B1440; border:2px solid var(--edge); flex:none}
+.choice .tx{font-weight:900; font-size:clamp(.9rem,3.4vw,1.1rem); overflow-wrap:anywhere; min-width:0; line-height:1.3}
+.choice:active{transform:translateY(3px); box-shadow:0 2px 0 var(--shadow)}
+.choice[aria-pressed="true"]{transform:translateY(-3px); box-shadow:0 0 0 4px var(--gold), 0 0 0 7px var(--edge), 0 9px 0 7px var(--shadow)}
+.choice[aria-pressed="true"]::after{content:'選択中'; position:absolute; top:-13px; left:50%; transform:translateX(-50%); background:var(--pill-bg); color:var(--pill-ink); font-size:.7rem; font-weight:900; padding:0 10px; border-radius:999px; white-space:nowrap}
+.betrow{display:flex; align-items:center; gap:12px}
+.stepper{display:flex; align-items:center; gap:8px; flex:none}
+.stepper button{width:48px; height:48px; font-size:1.5rem; padding:0; line-height:1}
+.stepper output{min-width:2.6ch; text-align:center; font-family:var(--font-dot); font-size:2.6rem; line-height:1; font-variant-numeric:tabular-nums}
+.stepper span{font-weight:700}
+.betrow > .btn{flex:1 1 auto; min-width:0; min-height:52px; font-size:1.05rem}
+.banner{border-radius:12px; padding:12px 14px; border:3px solid var(--edge); background:var(--surface); font-weight:500; box-shadow:0 4px 0 var(--shadow)}
+.banner.ok{background:color-mix(in srgb, var(--ok) 16%, var(--surface))}
+.banner.bad{background:color-mix(in srgb, var(--bad) 16%, var(--surface))}
+.banner strong{display:block; font-size:1.05rem; font-weight:900}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px; border-bottom:2px solid var(--rule); text-align:left; vertical-align:middle; font-size:.9rem}
+th{color:var(--ink); background:var(--soft); font-weight:700; white-space:nowrap}
+td.n{white-space:nowrap}
+td.res{min-width:11em}
+.tag{display:inline-block; padding:0 10px; border-radius:999px; font-size:.75rem; font-weight:900; background:var(--soft); color:var(--ink); border:2px solid var(--edge)}
+.tag.ok{background:var(--ok); color:#fff}
+.tag.bad{background:var(--bad); color:#fff}
+.two{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+fieldset{border:2px solid var(--edge); border-radius:12px; padding:10px 12px; margin:0; min-width:0; display:grid; gap:10px; background:var(--soft)}
+legend{padding:0 8px; font-weight:900; font-size:.9rem; background:var(--surface); border:2px solid var(--edge); border-radius:999px}
+details summary{cursor:pointer; font-weight:900}
+details[open] summary{margin-bottom:14px}
+.empty{margin:0; color:var(--muted)}
+@media (max-width:640px){
+  .two{grid-template-columns:minmax(0,1fr)}
+  .duel.n3 .otag{flex-direction:column; align-items:flex-start; gap:4px}
+}
+@media (prefers-reduced-motion: reduce){
+  .stage.shake,.opt.burst.flash,.heart.lost{animation:none}
+  .btn,.choice{transition:none}
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="role">読み込み中</p>
+      <h1 id="title">あんけーと</h1>
+    </div>
+    <div class="topr">
+      <button class="btn small" id="swap" type="button" hidden></button>
+    </div>
+  </header>
+  <div class="note" id="note" hidden></div>
+  <div class="card row testbar" id="testBar" hidden>
+    <p class="hint" style="margin:0; flex:1 1 240px; color:var(--ink)"><strong>テストプレイ中です。</strong>ボット5人とあなたで遊べます。ここでの操作は保存されず、本番のデータには影響しません。</p>
+    <button class="btn small" id="testStop" type="button">テストを終了</button>
+  </div>
+
+  <section id="adminView" class="wrap" hidden>
+    <section class="card row" id="testCard">
+      <p class="hint" style="margin:0; flex:1 1 240px">演出や流れを、本番のデータに触れずにひとりで試せます。ボット5人と、参加者としてのあなたで遊べます。</p>
+      <button class="btn" id="testStart" type="button">テストプレイを始める</button>
+    </section>
+    <div class="card stack">
+      <div class="track" id="track" aria-label="ラウンドの進行"></div>
+      <div class="row">
+        <p class="hint" id="ctlInfo" style="margin:0; flex:1 1 220px"></p>
+        <button class="btn primary" id="act" type="button"></button>
+      </div>
+      <p class="msg" id="actMsg" role="status"></p>
+    </div>
+    <div id="adminStage"></div>
+    <details class="card" id="peek">
+      <summary>ライブ集計(管理者だけ・投影中は閉じる)</summary>
+      <p class="hint" id="peekBody"></p>
+    </details>
+    <section class="card">
+      <h2>参加者<small id="plCount"></small></h2>
+      <div class="scroll"><table>
+        <thead><tr><th>名前</th><th>ライフ</th><th>残りチップ</th><th>今のラウンド</th></tr></thead>
+        <tbody id="plBody"></tbody>
+      </table></div>
+      <p class="empty" id="plEmpty">参加者がまだいません。共有リンクを開いた人が自動で登録されます。</p>
+    </section>
+    <section id="adminRecap" class="card" hidden>
+      <h2>ラウンドの結果</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>R</th><th>質問</th><th>結果</th><th>正解</th><th></th></tr></thead>
+        <tbody id="arBody"></tbody>
+      </table></div>
+    </section>
+    <details class="card" id="setup">
+      <summary>ゲーム設定</summary>
+      <form id="cf" class="stack" novalidate>
+        <p class="hint">最初に入っている内容は例です。書き換えて保存してください。事前パーセントは参加者には最後まで見えません。ラウンド4と5は三択です。</p>
+        <div><label for="cTitle">ゲーム名</label><input id="cTitle" type="text" maxlength="40"></div>
+        <div class="two">
+          <div><label for="cChips">チップの枚数</label><input id="cChips" type="number" min="5" max="99" step="1" inputmode="numeric"></div>
+          <div><label for="cLives">最初のライフ</label><input id="cLives" type="number" min="1" max="9" step="1" inputmode="numeric"></div>
+        </div>
+        <div id="roundForms" class="stack"></div>
+        <div class="row">
+          <button class="btn primary" id="csave" type="submit">設定を保存</button>
+          <button class="btn danger" id="reset" type="button">ゲームをリセット</button>
+        </div>
+        <p class="msg" id="cmsg" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <section id="playerView" class="wrap" hidden>
+    <div class="card stack">
+      <div class="statbar">
+        <div class="stat"><span>ライフ</span><span id="lifeHearts"></span></div>
+        <div class="stat"><span>チップ <b id="chipLeft">0</b>枚</span><span class="pips" id="chipPips"></span></div>
+        <div class="stat" id="rdStat"></div>
+      </div>
+    </div>
+    <div id="playerStage"></div>
+    <section class="card stack" id="betCard" hidden>
+      <h2>予想チップを投入</h2>
+      <div class="choices" id="choices">
+        <button class="choice" type="button" data-s="A" aria-pressed="false"><span class="lt">A</span><span class="tx"></span></button>
+        <button class="choice" type="button" data-s="B" aria-pressed="false"><span class="lt">B</span><span class="tx"></span></button>
+        <button class="choice" type="button" data-s="C" aria-pressed="false"><span class="lt">C</span><span class="tx"></span></button>
+      </div>
+      <div class="betrow">
+        <div class="stepper">
+          <button class="btn" type="button" id="dec" aria-label="1枚減らす">−</button>
+          <output id="cnt" aria-live="polite">1</output>
+          <button class="btn" type="button" id="inc" aria-label="1枚増やす">+</button>
+          <span>枚</span>
+        </div>
+        <button class="btn primary" id="place" type="button">ベットを確定</button>
+      </div>
+      <p class="hint" id="betHint"></p>
+      <p class="msg" id="betMsg" role="status"></p>
+    </section>
+    <div id="pStatus" class="stack"></div>
+    <section id="recapCard" class="card" hidden>
+      <h2>ラウンドの結果</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>R</th><th>質問</th><th>結果</th><th>正解</th><th>あなた</th><th></th></tr></thead>
+        <tbody id="prBody"></tbody>
+      </table></div>
+    </section>
+    <section id="standCard" class="card" hidden>
+      <h2>最終結果</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>順位</th><th>名前</th><th>ライフ</th></tr></thead>
+        <tbody id="stBody"></tbody>
+      </table></div>
+    </section>
+  </section>
+</main>
+
+<script>
+/*LOGIC_START*/
+var R = 5, OPTN = [2, 2, 2, 3, 3], LET = ['A', 'B', 'C'];
+function rnd(x){ return Math.round(x * 1000) / 1000; }
+function validOpt(k, o){ var i = LET.indexOf(o); return i >= 0 && i < OPTN[k - 1]; }
+function capOf(chips){ return Math.max(1, Math.floor(chips / 2)); }
+function maxBet(k, left, cap){ if (k === R) return Math.max(1, left); return Math.max(1, Math.min(cap, left - (R - k))); }
+function minBet(k, left){ return k === R ? Math.max(1, left) : 1; }
+function betCount(k, left, b, cap){
+  if (!b || !validOpt(k, b.o) || !(left >= 1)) return 0;
+  if (k === R) return left;
+  var mx = maxBet(k, left, cap);
+  var c = Math.floor(Number(b.n));
+  if (!(c >= 1)) c = 1;
+  return Math.min(c, mx);
+}
+function initPrev(ids, cfg){
+  var lives = {}, left = {};
+  ids.forEach(function(id){ lives[id] = cfg.lives; left[id] = cfg.chips; });
+  return {lives: lives, left: left};
+}
+function evalRound(n, prev, bets, cfg){
+  var rd = cfg.rounds[n - 1], cnt = OPTN[n - 1];
+  var lives = Object.assign({}, prev.lives), left = Object.assign({}, prev.left);
+  var alive = Object.keys(prev.lives).filter(function(id){ return prev.lives[id] > 0; });
+  var base = [], chips = [], i;
+  for (i = 0; i < cnt; i++) { base.push(rd.o[i].b); chips.push(0); }
+  var contrib = [], placed = {};
+  alive.forEach(function(id){
+    var b = bets[id] && bets[id].r && bets[id].r[n];
+    var c = betCount(n, left[id], b, capOf(cfg.chips));
+    if (c < 1) return;
+    placed[id] = b.o;
+    left[id] -= c;
+    chips[LET.indexOf(b.o)] += c;
+    contrib.push({id: id, o: b.o, n: c, at: Number(b.at) || 0});
+  });
+  contrib.sort(function(x, y){ return x.at - y.at || (x.id < y.id ? -1 : 1); });
+  var pct = base.map(function(v, j){ return rnd(v + chips[j]); });
+  var burst = pct.map(function(v){ return v > 100; });
+  var correct = null, mx = -1, tops = [];
+  for (i = 0; i < cnt; i++) if (!burst[i] && pct[i] > mx) mx = pct[i];
+  for (i = 0; i < cnt; i++) if (!burst[i] && pct[i] === mx) tops.push(i);
+  if (tops.length === 1) correct = LET[tops[0]];
+  var outcomes = {};
+  alive.forEach(function(id){
+    if (!placed[id]) { outcomes[id] = 'none'; lives[id] -= 1; }
+    else if (placed[id] === correct) outcomes[id] = 'ok';
+    else { outcomes[id] = 'ng'; lives[id] -= 1; }
+  });
+  return {n: n, base: base, chips: chips, pct: pct, burst: burst, correct: correct,
+    contrib: contrib, outcomes: outcomes, lives: lives, left: left};
+}
+function publicResult(res){
+  return {n: res.n, base: res.base, chips: res.chips, pct: res.pct, burst: res.burst,
+    correct: res.correct, outcomes: res.outcomes, lives: res.lives};
+}
+function leftBefore(n, chips, myBets){
+  var left = chips;
+  for (var k = 1; k < n; k++) left -= betCount(k, left, myBets && myBets.r && myBets.r[k], capOf(chips));
+  return left;
+}
+/*LOGIC_END*/
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(id){ return document.getElementById(id); };
+  function h(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var nf = new Intl.NumberFormat('ja-JP', {maximumFractionDigits: 1});
+  function fmt(x){ return nf.format(x); }
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var NAME = 'あんけーと';
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.7 4.5 6.4 4.5c2.1 0 3.6 1.1 4.6 2.7h2c1-1.6 2.5-2.7 4.6-2.7 3.700 0 5.500 3.900 4 7.300C19.500 16.400 12 21 12 21z"/></svg>';
+
+  var DEFAULT = {title: NAME, chips: 12, lives: 2, rounds: [
+    {q:'好きな季節は?', o:[{n:'春', b:40}, {n:'秋', b:44}]},
+    {q:'朝ごはんはどっち派?', o:[{n:'ごはん', b:52}, {n:'パン', b:36}]},
+    {q:'旅行するならどっち?', o:[{n:'海', b:47}, {n:'山', b:45}]},
+    {q:'休日の過ごし方は?', o:[{n:'外出', b:33}, {n:'家', b:41}, {n:'友だちと会う', b:20}]},
+    {q:'よく飲むのはどれ?', o:[{n:'コーヒー', b:35}, {n:'お茶', b:28}, {n:'水', b:22}]}
+  ]};
+  function normCfg(c){
+    if (!c) return DEFAULT;
+    var rounds = [];
+    for (var i = 0; i < R; i++) {
+      var r = (c.rounds && c.rounds[i]) || {}, d = DEFAULT.rounds[i], o = [];
+      for (var j = 0; j < OPTN[i]; j++) {
+        var src = (r.o && r.o[j]) || (j === 0 && r.a != null ? {n: r.a, b: r.ba} : null) || (j === 1 && r.b != null ? {n: r.b, b: r.bb} : null) || d.o[j];
+        o.push({n: String(src.n), b: Number(src.b)});
+      }
+      rounds.push({q: String(r.q || d.q), o: o});
+    }
+    var t = c.title && c.title !== 'チップバースト' ? c.title : NAME;
+    return {title: t, chips: Number(c.chips) || 12, lives: Number(c.lives) || 2, rounds: rounds};
+  }
+
+  var S = {
+    db:null, user:null, uid:null, isAdmin:false, canWrite:true, preview:false, ready:false,
+    pub:{}, adm:{}, players:[], bets:{}, myBets:null, names:{}, pubLoaded:false,
+    seenSeq:null, pendingPlay:0, busy:false, dirty:false, joining:false, sel:null, cnt:1, formRound:-1, lostPulse:false,
+    test:false, real:null, unsubs:[], hold:0
+  };
+
+
+  /* ---------- hearts ---------- */
+  function hearts(total, on, pulseIdx){
+    var w = h('span', 'hearts'); w.setAttribute('role', 'img'); w.setAttribute('aria-label', 'ライフ ' + on + ' / ' + total);
+    for (var i = 0; i < total; i++) {
+      var s = h('span', 'heart' + (i < on ? ' on' : '') + (i === pulseIdx ? ' lost' : '')); s.innerHTML = HEART; w.appendChild(s);
+    }
+    return w;
+  }
+
+  /* ---------- stage ---------- */
+  function Stage(){
+    var root = h('section', 'stage');
+    root.innerHTML =
+      '<canvas class="fx" aria-hidden="true"></canvas>' +
+      '<div class="st-top"><span class="st-round"></span><span class="st-state"></span></div>' +
+      '<p class="st-q"></p>' +
+      '<div class="duel">' + LET.map(function(s){
+        return '<div class="opt" data-s="' + s + '"><div class="otag"><span class="letter">' + s + '</span><span class="olab"></span></div>' +
+          '<div class="opct"><span class="pv">？？</span><span class="pu">%</span></div>' +
+          '<div class="bar"><i class="fill"></i><span class="m100"></span></div><span class="stamp"></span></div>';
+      }).join('') + '</div>' +
+      '<div class="callout"><span class="cchip" hidden></span><span class="st-msg"></span></div>';
+    var q = root.querySelector('.st-q'), cv = root.querySelector('.fx'), chip = root.querySelector('.cchip'), msg = root.querySelector('.st-msg');
+    var duel = root.querySelector('.duel');
+    var opts = LET.map(function(s){ return root.querySelector('[data-s="' + s + '"]'); });
+    var api = {el: root, playing: false}, tok = 0, count = 2;
+
+    function setCount(c){ count = c; duel.classList.toggle('n3', c === 3); opts[2].hidden = c < 3; }
+    function setNames(names){
+      setCount(names && names.length === 3 ? 3 : 2);
+      for (var i = 0; i < 3; i++) opts[i].querySelector('.olab').textContent = (names && names[i]) || '';
+    }
+    function setVal(i, v){
+      var e = opts[i];
+      e.querySelector('.pv').textContent = v == null ? '？？' : fmt(v);
+      e.querySelector('.fill').style.width = (v == null ? 0 : Math.min(100, Math.max(0, v))) + '%';
+      e.classList.toggle('over', v != null && v > 100);
+    }
+    function clearMarks(){
+      opts.forEach(function(e){ e.classList.remove('win', 'lose', 'burst', 'flash'); e.querySelector('.stamp').textContent = ''; });
+    }
+    function mark(res){
+      var tie = res.correct == null;
+      opts.forEach(function(e, i){
+        if (i >= count) return;
+        var st = e.querySelector('.stamp'), isBurst = !!res.burst[i], win = res.correct === LET[i];
+        e.classList.toggle('win', win);
+        e.classList.toggle('lose', !win && !isBurst);
+        e.classList.toggle('burst', isBurst);
+        st.textContent = isBurst ? 'BURST' : (win ? '正解' : (tie ? '正解なし' : '外れ'));
+      });
+    }
+    function confetti(cols, n, y0){
+      if (reduced) return;
+      var dpr = Math.min(2, window.devicePixelRatio || 1), w = root.clientWidth, hh = root.clientHeight;
+      cv.width = w * dpr; cv.height = hh * dpr;
+      var ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
+      var ps = [];
+      for (var i = 0; i < n; i++) ps.push({x: w * (0.1 + 0.8 * Math.random()), y: hh * y0, vx: (Math.random() - .5) * 9, vy: -Math.random() * 10 - 2,
+        s: 4 + Math.random() * 5, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: cols[i % cols.length]});
+      var t0 = performance.now();
+      (function f(now){
+        var el = now - t0, alive = false; ctx.clearRect(0, 0, w, hh);
+        ps.forEach(function(p){
+          p.vy += .28; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr; if (p.y < hh + 20) alive = true;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r); ctx.fillStyle = p.c; ctx.globalAlpha = Math.max(0, 1 - el / 2800);
+          ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .66); ctx.restore();
+        });
+        if (el < 2800 && alive) requestAnimationFrame(f); else ctx.clearRect(0, 0, w, hh);
+      })(t0);
+    }
+    function burst(i){
+      root.classList.remove('shake'); void root.offsetWidth; root.classList.add('shake');
+      var e = opts[i]; e.classList.add('burst', 'flash'); e.querySelector('.stamp').textContent = 'BURST';
+      confetti(['#FF4D4D', '#FF8A5C', '#FFD0C2', '#B30000'], 90, .45);
+    }
+    function say(text){ msg.textContent = text || ''; }
+
+    /* static state. model: {round, q, names, res, state, msg} */
+    api.set = function(m){
+      if (api.playing) return;
+      tok++; chip.hidden = true;
+      root.querySelector('.st-round').textContent = m.round ? 'ROUND ' + m.round + ' / ' + R : 'READY';
+      root.querySelector('.st-state').textContent = m.state || '';
+      q.textContent = m.q || '';
+      setNames(m.names);
+      clearMarks();
+      for (var i = 0; i < 3; i++) setVal(i, null);
+      if (m.res) { for (var j = 0; j < count; j++) setVal(j, m.res.pct[j]); mark(m.res); }
+      say(m.msg);
+    };
+    function tween(i, from, to, ms, cur, bursted, myTok){
+      return new Promise(function(res){
+        if (reduced || from === to) { setVal(i, to); cur[i] = to; if (to > 100 && !bursted[i]) { bursted[i] = true; burst(i); } res(); return; }
+        var t0 = performance.now();
+        (function step(now){
+          if (myTok !== tok) { res(); return; }
+          var p = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - p, 2), v = from + (to - from) * e;
+          cur[i] = v; setVal(i, p < 1 ? Math.round(v) : to);
+          if (v > 100 && !bursted[i]) { bursted[i] = true; burst(i); }
+          if (p < 1) requestAnimationFrame(step); else res();
+        })(t0);
+      });
+    }
+    /* animated: base to final. all option gauges rise together from base to final */
+    api.play = async function(m, res, o){
+      o = o || {}; api.playing = true; var myTok = ++tok;
+      root.querySelector('.st-round').textContent = 'ROUND ' + m.round + ' / ' + R;
+      root.querySelector('.st-state').textContent = '結果発表';
+      q.textContent = m.q || ''; setNames(m.names);
+      clearMarks(); say(''); chip.hidden = true;
+      var cur = res.base.slice(), bursted = [false, false, false], i;
+      for (i = 0; i < 3; i++) setVal(i, i < count ? res.base[i] : null);
+      await sleep(reduced ? 0 : 1100);
+      var jobs = []; for (i = 0; i < count; i++) jobs.push(tween(i, res.base[i], res.pct[i], 3400, cur, bursted, myTok));
+      await Promise.all(jobs);
+      if (myTok === tok) {
+        for (i = 0; i < count; i++) setVal(i, res.pct[i]);
+        await sleep(reduced ? 0 : 500);
+        mark(res); chip.hidden = true;
+        if (res.correct) { confetti(['#FFC83D', '#5E8BFF', '#F2F6FF', '#41D6A5'], 110, .4); }
+      }
+      api.playing = false;
+    };
+    return api;
+  }
+  var stageA = null, stageP = null;
+
+  /* ---------- names ---------- */
+  async function resolveNames(ids){
+    var need = ids.filter(function(id){ return S.names[id] === undefined; });
+    if (!need.length || !S.user) return;
+    try {
+      var ps = await S.user.profiles(need);
+      need.forEach(function(id){ S.names[id] = (ps[id] && ps[id].name) || ''; });
+      render();
+    } catch (e) {}
+  }
+  function nm(id, i){ return S.names[id] || ('参加者' + (i != null ? i + 1 : '')); }
+
+  /* ---------- data access ---------- */
+  function cfgOf(){ return normCfg(S.adm.config); }
+  function stateOf(){ return S.pub.state || {phase:'lobby', round:0, seq:0}; }
+  function roundDoc(n){ var d = S.pub['round' + n]; if (!d) return null; return {q: d.q, o: d.o || [d.a, d.b].filter(Boolean)}; }
+  function pubRes(n){ var r = S.pub['result' + n]; return r && r.pct ? r : null; }
+  function admRes(n){ var r = S.adm.results && S.adm.results.rounds; return r && r[n] && r[n].pct ? r[n] : null; }
+  function namesOf(rd){ return rd ? rd.o.map(function(x){ return typeof x === 'string' ? x : x.n; }) : []; }
+  function prevFor(n){
+    var cfg = cfgOf();
+    if (n > 1 && admRes(n - 1)) return {lives: admRes(n - 1).lives, left: admRes(n - 1).left};
+    var ids = (S.adm.roster && S.adm.roster.ids) || [];
+    return initPrev(ids, cfg);
+  }
+  function pubSet(id, d){ return S.db.doc('public/' + id).set(d); }
+  function admSet(id, d){ return S.db.doc('admin/' + id).set(d); }
+  function say(el, text, kind){ el.textContent = text; el.className = 'msg' + (kind ? ' ' + kind : ''); }
+
+  /* ---------- admin actions ---------- */
+  async function guarded(fn){
+    if (S.busy) return; S.busy = true; $('act').disabled = true; say($('actMsg'), '');
+    try { await fn(); } catch (e) { say($('actMsg'), '操作に失敗しました。もう一度お試しください。', 'bad'); }
+    S.busy = false; render();
+  }
+  async function startRound(n){
+    if (!S.adm.config) { say($('actMsg'), '先に「ゲーム設定」を保存してください。', 'bad'); return; }
+    var cfg = cfgOf();
+    if (n === 1) {
+      if (!S.players.length) { say($('actMsg'), '参加者がまだいません。', 'bad'); return; }
+      await admSet('roster', {ids: S.players.slice(), at: Date.now()});
+      await admSet('results', {rounds: {}});
+      await pubSet('settings', {title: cfg.title, chips: cfg.chips, lives: cfg.lives});
+    }
+    var r = cfg.rounds[n - 1];
+    await pubSet('round' + n, {q: r.q, o: r.o.map(function(x){ return x.n; })});
+    await pubSet('state', {phase: 'betting', round: n, seq: stateOf().seq || 0});
+  }
+  async function lockRound(){ var st = stateOf(); await pubSet('state', {phase: 'locked', round: st.round, seq: st.seq || 0}); }
+  async function revealRound(){
+    var st = stateOf(), n = st.round, cfg = cfgOf();
+    var res = evalRound(n, prevFor(n), S.bets, cfg);
+    var all = Object.assign({}, S.adm.results && S.adm.results.rounds || {}); all[n] = res;
+    await admSet('results', {rounds: all});
+    await pubSet('result' + n, publicResult(res));
+    await pubSet('state', {phase: 'revealed', round: n, seq: (st.seq || 0) + 1});
+  }
+  async function finalize(){
+    var last = admRes(R), st = stateOf();
+    var ids = Object.keys(last.lives);
+    var standings = ids.map(function(id){ return {id: id, lives: last.lives[id]}; })
+      .sort(function(a, b){ return b.lives - a.lives || (a.id < b.id ? -1 : 1); });
+    await pubSet('final', {standings: standings, at: Date.now()});
+    await pubSet('state', {phase: 'final', round: R, seq: (st.seq || 0) + 1});
+  }
+  var resetArmed = 0;
+  async function resetGame(){
+    var col = ['public', 'admin'];
+    for (var i = 0; i < col.length; i++) {
+      var snap = await S.db.collection(col[i]).get();
+      for (var j = 0; j < snap.docs.length; j++) {
+        var id = snap.docs[j].id;
+        if (id === 'config') continue;
+        await S.db.doc(col[i] + '/' + id).delete();
+      }
+    }
+    var bs = await S.db.collection('bets').get();
+    for (var k = 0; k < bs.docs.length; k++) await S.db.doc('bets/' + bs.docs[k].id).delete();
+    await pubSet('state', {phase: 'lobby', round: 0, seq: (stateOf().seq || 0) + 1});
+    var cfg = cfgOf();
+    await pubSet('settings', {title: cfg.title, chips: cfg.chips, lives: cfg.lives});
+    S.seenSeq = null;
+  }
+  $('reset').addEventListener('click', async function(){
+    var b = this;
+    if (!resetArmed) {
+      resetArmed = setTimeout(function(){ resetArmed = 0; b.textContent = 'ゲームをリセット'; }, 4000);
+      b.textContent = 'もう一度押すと、ベットと結果を全部消します'; return;
+    }
+    clearTimeout(resetArmed); resetArmed = 0; b.disabled = true; b.textContent = 'リセット中…';
+    try { await resetGame(); say($('cmsg'), 'リセットしました。参加者はそのまま残っています。', 'ok'); }
+    catch (e) { say($('cmsg'), 'リセットできませんでした。', 'bad'); }
+    b.disabled = false; b.textContent = 'ゲームをリセット';
+  });
+  $('act').addEventListener('click', function(){
+    var st = stateOf();
+    if (st.phase === 'lobby') guarded(function(){ return startRound(1); });
+    else if (st.phase === 'betting') guarded(lockRound);
+    else if (st.phase === 'locked') guarded(revealRound);
+    else if (st.phase === 'revealed') guarded(function(){ return st.round < R ? startRound(st.round + 1) : finalize(); });
+  });
+
+  /* ---------- config form ---------- */
+  function buildForm(){
+    var box = $('roundForms');
+    for (var i = 1; i <= R; i++) {
+      var fs = h('fieldset'); fs.appendChild(h('legend', null, 'ラウンド' + i + (OPTN[i - 1] === 3 ? '(三択)' : '(二択)')));
+      var html = '<div><label for="rq' + i + '">質問</label><input id="rq' + i + '" type="text" maxlength="60"></div>';
+      for (var j = 0; j < OPTN[i - 1]; j++) {
+        html += '<div class="two"><div><label for="ro' + i + '_' + j + '">' + LET[j] + 'の名前</label><input id="ro' + i + '_' + j + '" type="text" maxlength="30"></div>' +
+          '<div><label for="rb' + i + '_' + j + '">' + LET[j] + 'の事前パーセント</label><input id="rb' + i + '_' + j + '" type="number" min="0" max="100" step="any" inputmode="decimal"></div></div>';
+      }
+      fs.insertAdjacentHTML('beforeend', html);
+      box.appendChild(fs);
+    }
+    $('cf').addEventListener('input', function(){ S.dirty = true; });
+  }
+  function fillForm(){
+    if (S.dirty || $('setup').contains(document.activeElement)) return;
+    var c = cfgOf();
+    $('cTitle').value = c.title; $('cChips').value = c.chips; $('cLives').value = c.lives;
+    for (var i = 1; i <= R; i++) {
+      var r = c.rounds[i - 1]; $('rq' + i).value = r.q;
+      for (var j = 0; j < OPTN[i - 1]; j++) { $('ro' + i + '_' + j).value = r.o[j].n; $('rb' + i + '_' + j).value = r.o[j].b; }
+    }
+  }
+  $('cf').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var m = $('cmsg'), cfg = {title: $('cTitle').value.trim() || NAME,
+      chips: Math.floor(Number($('cChips').value)), lives: Math.floor(Number($('cLives').value)), rounds: []};
+    if (!(cfg.chips >= 5 && cfg.chips <= 99)) { say(m, 'チップは5〜99枚にしてください(毎ラウンド最低1枚が必要です)。', 'bad'); return; }
+    if (!(cfg.lives >= 1 && cfg.lives <= 9)) { say(m, 'ライフは1〜9にしてください。', 'bad'); return; }
+    for (var i = 1; i <= R; i++) {
+      var r = {q: $('rq' + i).value.trim(), o: []};
+      if (!r.q) { say(m, 'ラウンド' + i + 'の質問を入力してください。', 'bad'); return; }
+      for (var j = 0; j < OPTN[i - 1]; j++) {
+        var nmv = $('ro' + i + '_' + j).value.trim(), raw = $('rb' + i + '_' + j).value, b = Number(raw);
+        if (!nmv) { say(m, 'ラウンド' + i + 'の' + LET[j] + 'の名前を入力してください。', 'bad'); return; }
+        if (raw === '' || !isFinite(b) || b < 0 || b > 100) { say(m, 'ラウンド' + i + 'の' + LET[j] + 'のパーセントは0〜100の数字にしてください。', 'bad'); return; }
+        r.o.push({n: nmv, b: b});
+      }
+      cfg.rounds.push(r);
+    }
+    var btn = $('csave'); btn.disabled = true;
+    try {
+      await admSet('config', cfg);
+      if (stateOf().phase === 'lobby') await pubSet('settings', {title: cfg.title, chips: cfg.chips, lives: cfg.lives});
+      S.dirty = false;
+      say(m, stateOf().phase === 'lobby' ? '保存しました。' : '保存しました。進行中のゲームには、次に始めるラウンドから反映されます。', 'ok');
+    } catch (err) { say(m, '保存できませんでした。管理者の権限が必要です。', 'bad'); }
+    btn.disabled = false;
+  });
+
+  /* ---------- admin render ---------- */
+  function aliveIds(n){
+    var pv = prevFor(n), ids = Object.keys(pv.lives);
+    return ids.filter(function(id){ return pv.lives[id] > 0; });
+  }
+  function renderAdmin(){
+    var st = stateOf(), n = st.round, cfg = cfgOf(), rd = roundDoc(n);
+    resolveNames(S.players.slice());
+
+    var tr = $('track'); tr.textContent = '';
+    for (var i = 1; i <= R; i++) {
+      var t = h('i'); if (i < n || (i === n && (st.phase === 'revealed' || st.phase === 'final'))) t.className = 'done'; else if (i === n) t.className = 'now';
+      tr.appendChild(t);
+    }
+
+    var info = '', label = '', show = true, sent = 0, aliveN = 0;
+    if (st.phase === 'betting') {
+      var alive = aliveIds(n); aliveN = alive.length;
+      sent = alive.filter(function(id){ var b = S.bets[id]; return b && b.r && b.r[n]; }).length;
+    }
+    if (st.phase === 'lobby') { info = '参加者 ' + S.players.length + '人が登録済みです。全員入ったら開始します。'; label = 'ラウンド1を開始'; }
+    else if (st.phase === 'betting') { info = 'ラウンド' + n + ': ベット受付中(提出 ' + sent + ' / ' + aliveN + '人)'; label = 'ベットを締め切る'; }
+    else if (st.phase === 'locked') { info = 'ラウンド' + n + ': 締め切りました。発表の準備ができたら押してください。'; label = '結果を発表する'; }
+    else if (st.phase === 'revealed') { info = S.hold === n ? 'ラウンド' + n + ': 発表中です…' : 'ラウンド' + n + ': 発表済みです。'; label = n < R ? 'ラウンド' + (n + 1) + 'を開始' : '最終発表'; }
+    else { info = 'ゲーム終了です。やり直すときは「ゲーム設定」のリセットを使います。'; show = false; }
+    $('ctlInfo').textContent = info;
+    var b = $('act'); b.hidden = !show; b.textContent = label; b.disabled = S.busy || (st.phase === 'revealed' && S.hold === n);
+
+    var model = {round: n, q: rd && rd.q, names: namesOf(rd)};
+    if (st.phase === 'lobby') { model.q = '開始を待っています'; model.state = '参加受付中'; model.msg = '参加者 ' + S.players.length + '人'; }
+    else if (st.phase === 'betting') { model.state = 'ベット受付中'; model.msg = '提出 ' + sent + ' / ' + aliveN + '人(数字は発表まで非表示)'; }
+    else if (st.phase === 'locked') { model.state = '締切'; model.msg = '発表待ち'; }
+    else { model.state = '結果'; if (S.hold !== n) model.res = admRes(n); }
+    stageA.set(model);
+    if (st.phase === 'final' || st.phase === 'revealed') tryPlay();
+
+    var pk = $('peekBody');
+    if (st.phase === 'betting') {
+      var tmp = evalRound(n, prevFor(n), S.bets, cfg), r0 = cfg.rounds[n - 1];
+      pk.textContent = r0.o.map(function(x, j){ return LET[j] + ': ' + fmt(x.b) + ' + ' + tmp.chips[j] + ' = ' + fmt(tmp.pct[j]) + '%'; }).join('  /  ') + '(いまの提出分で計算。締切までに変わります)';
+    } else pk.textContent = 'ベット受付中だけ表示されます。';
+
+    var body = $('plBody'); body.textContent = '';
+    var last = null;
+    var held = S.hold === n;
+    for (var k = n; k >= 1; k--) { if (admRes(k) && (k < n || ((st.phase === 'revealed' || st.phase === 'final') && !held))) { last = admRes(k); break; } }
+    var inRoster = (S.adm.roster && S.adm.roster.ids) || [];
+    S.players.forEach(function(id, idx){
+      var tr2 = h('tr');
+      tr2.appendChild(h('td', null, nm(id, idx)));
+      var lv = last ? last.lives[id] : (inRoster.indexOf(id) >= 0 ? cfg.lives : null);
+      var lf = last ? last.left[id] : (lv != null ? cfg.chips : null);
+      var td1 = h('td', 'n');
+      if (lv == null) td1.textContent = '-'; else if (lv > 0) td1.appendChild(hearts(cfg.lives, lv)); else td1.textContent = '脱落';
+      tr2.appendChild(td1);
+      tr2.appendChild(h('td', 'n', lf == null ? '-' : lf + '枚'));
+      var cell = '-';
+      if (st.phase === 'betting') {
+        var bb = S.bets[id], placed = bb && bb.r && bb.r[n];
+        cell = lv === 0 ? '脱落' : (placed ? '提出済み' : '未提出');
+      } else if ((st.phase === 'revealed' || st.phase === 'final') && held) {
+        cell = '発表中…';
+      } else if (st.phase === 'revealed' || st.phase === 'final') {
+        var rr = admRes(n), oc = rr && rr.outcomes[id];
+        cell = oc === 'ok' ? '正解' : oc === 'ng' ? '外れ' : oc === 'none' ? '未提出' : '-';
+      }
+      tr2.appendChild(h('td', 'n', cell));
+      body.appendChild(tr2);
+    });
+    $('plEmpty').hidden = S.players.length > 0;
+    $('plCount').textContent = S.players.length ? '(' + S.players.length + '人)' : '';
+
+    var rb = $('arBody'); rb.textContent = ''; var any = false;
+    for (var r = 1; r <= R; r++) {
+      var res = admRes(r); if (!res || (held && r === n)) continue; any = true;
+      var c1 = cfg.rounds[r - 1];
+      rb.appendChild(recapRow(r, res, {q: c1.q, o: c1.o.map(function(x){ return x.n; })}, null, true));
+    }
+    $('adminRecap').hidden = !any;
+    fillForm();
+  }
+
+  function recapRow(r, res, rdDoc, mine, isAdmin){
+    var tr = h('tr'), names = namesOf(rdDoc);
+    tr.appendChild(h('td', 'n', String(r)));
+    tr.appendChild(h('td', 'q', rdDoc ? rdDoc.q : ''));
+    tr.appendChild(h('td', 'res', names.map(function(x, i){ return x + ' ' + fmt(res.pct[i]) + '%' + (res.burst[i] ? '(BURST)' : ''); }).join(' / ')));
+    var ci = res.correct ? LET.indexOf(res.correct) : -1;
+    tr.appendChild(h('td', 'n', ci >= 0 ? names[ci] : 'なし'));
+    if (!isAdmin) {
+      var td = h('td', 'n');
+      var oc = mine && res.outcomes && res.outcomes[S.uid];
+      if (oc) td.appendChild(h('span', 'tag ' + (oc === 'ok' ? 'ok' : 'bad'), oc === 'ok' ? '正解' : oc === 'ng' ? '外れ' : '未提出'));
+      else td.textContent = '-';
+      tr.appendChild(td);
+    }
+    var tp = h('td'); var bt = h('button', 'btn small', '再生'); bt.type = 'button';
+    bt.addEventListener('click', function(){ replay(r, isAdmin); });
+    tp.appendChild(bt); tr.appendChild(tp);
+    return tr;
+  }
+  async function replay(r, isAdmin){
+    var stg = isAdmin ? stageA : stageP; if (stg.playing) return;
+    var res = isAdmin ? admRes(r) : pubRes(r), rd = isAdmin ? (function(){ var c = cfgOf().rounds[r - 1]; return {q: c.q, o: c.o.map(function(x){ return x.n; })}; })() : roundDoc(r);
+    if (!res || !rd) return;
+    await stg.play({round: r, q: rd.q, names: namesOf(rd)}, res, {}); render();
+  }
+
+  /* ---------- play trigger ---------- */
+  function tryPlay(){
+    var st = stateOf();
+    if (!S.pubLoaded) return;
+    if (S.seenSeq === null) { S.seenSeq = st.seq || 0; return; }
+    if ((st.seq || 0) !== S.seenSeq) {
+      S.seenSeq = st.seq || 0;
+      if (st.phase === 'revealed') {
+        S.pendingPlay = st.round; S.hold = st.round; var hn = st.round;
+        setTimeout(function(){ if (S.hold === hn && !stageA.playing && !stageP.playing) { S.hold = 0; render(); } }, 20000);
+      }
+    }
+    var n = S.pendingPlay; if (!n) return;
+    if (routeAdmin()) {
+      var res = admRes(n), c = cfgOf().rounds[n - 1];
+      if (!res) return;
+      S.pendingPlay = 0;
+      stageA.play({round: n, q: c.q, names: c.o.map(function(x){ return x.n; })}, res, {}).then(function(){ S.hold = 0; render(); });
+    } else {
+      var pr = pubRes(n), pd = roundDoc(n);
+      if (stateOf().phase !== 'revealed') { S.pendingPlay = 0; S.hold = 0; return; }
+      if (!pr || !pd) return;
+      S.pendingPlay = 0;
+      stageP.play({round: n, q: pd.q, names: namesOf(pd)}, pr, {}).then(function(){
+        S.hold = 0; S.lostPulse = true; render(); setTimeout(function(){ S.lostPulse = false; }, 1500);
+      });
+    }
+  }
+
+  /* ---------- player render ---------- */
+  function myLives(set){
+    var st = stateOf(), cur = set.lives;
+    for (var k = R; k >= 1; k--) {
+      var r = pubRes(k);
+      if (r && r.lives && r.lives[S.uid] != null && k <= st.round) { cur = r.lives[S.uid]; break; }
+    }
+    return cur;
+  }
+  function lastLost(){
+    var n = stateOf().round, r = pubRes(n);
+    return !!(r && r.outcomes && (r.outcomes[S.uid] === 'ng' || r.outcomes[S.uid] === 'none'));
+  }
+  function setSel(s){
+    S.sel = s;
+    document.querySelectorAll('.choice').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.s === s)); });
+  }
+  function setCnt(v, lo, hi){ S.cnt = Math.max(lo, Math.min(hi, v)); $('cnt').textContent = S.cnt; $('dec').disabled = S.cnt <= lo; $('inc').disabled = S.cnt >= hi; }
+  var betRange = {lo: 1, hi: 1};
+
+  function renderPlayer(){
+    var st = stateOf(), set = S.pub.settings || {title: NAME, chips: DEFAULT.chips, lives: DEFAULT.lives};
+    var n = st.round, rd = roundDoc(n), isPlayer = S.players.indexOf(S.uid) >= 0;
+    var playing = stageP.playing || S.hold === n;
+    var lives = myLives(set);
+    var dead = isPlayer && lives <= 0 && !playing;
+    var leftNow = leftBefore(Math.max(1, n), set.chips, S.myBets);
+    if (st.phase === 'revealed' || st.phase === 'locked' || st.phase === 'final') leftNow = leftBefore(n + 1, set.chips, S.myBets);
+    if (st.phase === 'lobby') leftNow = set.chips;
+
+    $('title').textContent = set.title || NAME;
+    var shownLives = Math.max(0, Math.min(set.lives, playing && lastLost() ? lives + 1 : lives));
+    var hb = $('lifeHearts'); hb.textContent = '';
+    hb.appendChild(hearts(set.lives, shownLives, S.lostPulse && lastLost() && !playing ? shownLives : -1));
+    var cp = $('chipPips'); cp.textContent = '';
+    for (var c = 0; c < set.chips; c++) cp.appendChild(h('span', 'pip coin' + (c < leftNow ? ' on' : '')));
+    $('chipLeft').textContent = Math.max(0, leftNow);
+    $('rdStat').textContent = n ? 'ラウンド ' + n + ' / ' + R : 'ラウンド開始前';
+
+    var model = {round: n, q: rd && rd.q, names: namesOf(rd)};
+    var bc = $('betCard'), ps = $('pStatus'); ps.textContent = '';
+    bc.hidden = true;
+    var mineBet = S.myBets && S.myBets.r && S.myBets.r[n];
+
+    if (st.phase === 'lobby') {
+      model.q = '開始を待っています'; model.state = '参加受付中';
+      model.msg = isPlayer ? '登録済みです。ホストが始めるまでこのままお待ちください。' : (S.preview ? 'プレビュー表示です。' : '参加登録しています…');
+      ps.appendChild(banner('チップ' + set.chips + '枚、ライフ' + set.lives + 'で参加します', '5ラウンドの間、毎ラウンドの選択肢のどれかにチップを1枚以上、最大' + capOf(set.chips) + '枚まで賭けます。最終ラウンドだけは、残りのチップをすべて賭けます。数字が最も高い選択肢が当たりです。ただし100%を超えるとバーストして外れになります。'));
+    } else {
+      model.state = st.phase === 'betting' ? 'ベット受付中' : st.phase === 'locked' ? '締切' : st.phase === 'final' ? '終了' : '結果';
+      var pr = pubRes(n);
+      if ((st.phase === 'revealed' || st.phase === 'final') && pr && S.hold !== n) model.res = pr;
+      if (st.phase === 'betting') model.msg = '数字は発表まで見えません。';
+      if (st.phase === 'locked') model.msg = '締め切りました。発表をお待ちください。';
+    }
+    stageP.set(model);
+
+    if (st.phase === 'betting' && isPlayer && !dead && rd) {
+      bc.hidden = false;
+      var nopt = OPTN[n - 1], nms = namesOf(rd);
+      $('choices').classList.toggle('n3', nopt === 3);
+      document.querySelectorAll('.choice').forEach(function(btn, i){ btn.hidden = i >= nopt; btn.querySelector('.tx').textContent = nms[i] || ''; });
+      var left = leftBefore(n, set.chips, S.myBets), lo = minBet(n, left), hi = maxBet(n, left, capOf(set.chips));
+      betRange = {lo: lo, hi: hi};
+      if (S.formRound !== n) {
+        S.formRound = n;
+        setSel(mineBet ? mineBet.o : null);
+        setCnt(mineBet ? mineBet.n : lo, lo, hi);
+      } else setCnt(S.cnt, lo, hi);
+      $('betHint').textContent = n === R
+        ? '最終ラウンドは、残りの' + left + '枚をすべて賭けます。'
+        : '残り' + left + '枚。1回に賭けられるのは最大' + capOf(set.chips) + '枚です。このラウンドは1〜' + hi + '枚まで。(あと' + (R - n) + 'ラウンドで最低1枚ずつ残す必要があります)';
+      $('place').disabled = S.preview;
+      $('place').textContent = mineBet ? 'ベットを変更' : 'ベットを確定';
+      var li = mineBet ? LET.indexOf(mineBet.o) : -1;
+      if (mineBet && li >= 0) say($('betMsg'), 'ベット済み: ' + nms[li] + ' に ' + mineBet.n + '枚。締切まで変更できます。', 'ok');
+      else if (!S.sel) say($('betMsg'), '選択肢を選んでください。', '');
+    } else if (st.phase !== 'betting') S.formRound = -1;
+
+    if (isPlayer && dead) ps.appendChild(banner('脱落しました', '引き続き結果は観戦できます。', 'bad'));
+    if (!isPlayer && st.phase !== 'lobby' && !S.preview) ps.appendChild(banner('観戦中です', 'このゲームは参加受付が終わっています。', ''));
+    if (isPlayer && st.phase === 'locked' && rd) {
+      var bi = mineBet ? LET.indexOf(mineBet.o) : -1;
+      if (mineBet && bi >= 0) ps.appendChild(banner('あなたのベット', namesOf(rd)[bi] + ' に ' + mineBet.n + '枚'));
+      else ps.appendChild(banner('ベットがありません', '未提出のラウンドはライフが1つ減ります。', 'bad'));
+    }
+    if (isPlayer && st.phase === 'revealed' && !playing) {
+      var pr2 = pubRes(n), oc = pr2 && pr2.outcomes && pr2.outcomes[S.uid];
+      if (oc === 'ok') ps.appendChild(banner('正解です', 'ライフはそのままです。', 'ok'));
+      else if (oc === 'ng') ps.appendChild(banner('外れです', 'ライフが1つ減りました。', 'bad'));
+      else if (oc === 'none') ps.appendChild(banner('ベット未提出でした', 'ライフが1つ減りました。', 'bad'));
+    }
+
+    var rb = $('prBody'); rb.textContent = ''; var any = false;
+    for (var r = 1; r <= R; r++) {
+      var res = pubRes(r), rdd = roundDoc(r); if (!res || !rdd) continue;
+      if (r > n || (r === n && (st.phase === 'betting' || st.phase === 'locked' || S.hold === n))) continue;
+      any = true; rb.appendChild(recapRow(r, res, rdd, true, false));
+    }
+    $('recapCard').hidden = !any;
+    var fin = S.pub.final, sb = $('stBody'); sb.textContent = '';
+    if (fin && st.phase === 'final') {
+      var rank = 0, prevLv = null, shown = 0;
+      fin.standings.forEach(function(s, i){
+        shown++; if (s.lives !== prevLv) { rank = shown; prevLv = s.lives; }
+        var tr = h('tr'); tr.appendChild(h('td', 'n', rank + '位'));
+        tr.appendChild(h('td', null, nm(s.id, i) + (s.id === S.uid ? '(あなた)' : '')));
+        var tdl = h('td', 'n'); if (s.lives > 0) tdl.appendChild(hearts(set.lives, s.lives)); else tdl.textContent = '脱落';
+        tr.appendChild(tdl); sb.appendChild(tr);
+      });
+      resolveNames(fin.standings.map(function(s){ return s.id; }));
+      $('standCard').hidden = false;
+    } else $('standCard').hidden = true;
+  }
+  function banner(t, d, kind){
+    var b = h('div', 'banner' + (kind ? ' ' + kind : '')); b.appendChild(h('strong', null, t));
+    if (d) b.appendChild(document.createTextNode(d)); return b;
+  }
+
+  /* player events */
+  document.querySelectorAll('.choice').forEach(function(b){ b.addEventListener('click', function(){ setSel(b.dataset.s); say($('betMsg'), ''); }); });
+  $('dec').addEventListener('click', function(){ setCnt(S.cnt - 1, betRange.lo, betRange.hi); });
+  $('inc').addEventListener('click', function(){ setCnt(S.cnt + 1, betRange.lo, betRange.hi); });
+  $('place').addEventListener('click', async function(){
+    var st = stateOf(), n = st.round, m = $('betMsg');
+    if (S.preview || !S.db || !S.uid) return;
+    if (st.phase !== 'betting') { say(m, '受付は終了しました。', 'bad'); return; }
+    if (!S.sel) { say(m, '選択肢を選んでください。', 'bad'); return; }
+    var btn = this; btn.disabled = true;
+    var cur = S.myBets && S.myBets.r ? Object.assign({}, S.myBets.r) : {};
+    cur[n] = {o: S.sel, n: S.cnt, at: Date.now()};
+    try { await S.db.doc('bets/' + S.uid).set({r: cur}); say(m, 'ベットを受け付けました。', 'ok'); }
+    catch (e) { say(m, e && e.code === 'invalid_argument' ? 'ベットする権限がありません。投稿者(Contributor)以上で共有してもらってください。' : 'ベットできませんでした。もう一度お試しください。', 'bad'); }
+    btn.disabled = false;
+  });
+
+  /* ---------- render / routing ---------- */
+  function routeAdmin(){ return S.isAdmin && location.hash !== '#player'; }
+  function render(){
+    if (!S.ready) return;
+    var adm = routeAdmin(); S.preview = S.isAdmin && !adm && !S.test;
+    $('adminView').hidden = !adm; $('playerView').hidden = adm;
+    $('testBar').hidden = !S.test; $('testCard').hidden = S.test;
+    $('role').textContent = (adm ? '管理者の画面' : (S.preview ? '参加者の画面(プレビュー)' : '参加者の画面')) + (S.test ? '(テストプレイ)' : '');
+    var sw = $('swap'); sw.hidden = !S.isAdmin; sw.textContent = adm ? '参加者画面を確認' : '管理者画面に戻る';
+    if (adm) { $('title').textContent = cfgOf().title; renderAdmin(); }
+    else { renderPlayer(); tryPlay(); maybeJoin(); }
+  }
+  $('swap').addEventListener('click', function(){ location.hash = routeAdmin() ? '#player' : '#admin'; });
+  window.addEventListener('hashchange', render);
+
+  async function maybeJoin(){
+    if (S.isAdmin || !S.db || !S.uid || S.joining || !S.canWrite) return;
+    if (stateOf().phase !== 'lobby' || S.players.indexOf(S.uid) >= 0) return;
+    S.joining = true;
+    try { await S.db.doc('players/' + S.uid).set({at: Date.now()}); }
+    catch (e) { note('参加登録できませんでした。投稿者(Contributor)以上の権限で共有してもらってください。'); }
+    S.joining = false;
+  }
+  function note(t){ var n = $('note'); n.textContent = t; n.hidden = !t; }
+
+  /* ---------- init ---------- */
+  async function init(){
+    buildForm();
+    stageA = Stage(); $('adminStage').appendChild(stageA.el);
+    stageP = Stage(); $('playerStage').appendChild(stageP.el);
+    var c = window.claude;
+    if (!c || !c.use) { note('Claudeの画面内で開くとゲームが動きます。'); S.ready = true; $('role').textContent = '未接続'; return; }
+    var db = await c.use('db'), user = await c.use('user');
+    S.db = db; S.user = user;
+    if (!db) { note('データに接続できません。サインインしているか確認してください。'); S.ready = true; $('role').textContent = '未接続'; return; }
+    if (user) {
+      S.uid = await user.id(); S.isAdmin = await user.canEdit();
+      var cw = await user.can('data.write'); S.canWrite = cw !== false;
+    }
+    if (!S.uid && !S.isAdmin) note('サインインすると参加できます。');
+    S.ready = true;
+
+    S.real = {db: db, user: user, uid: S.uid, isAdmin: S.isAdmin, canWrite: S.canWrite};
+    subscribeAll();
+    render();
+  }
+
+  function subscribeAll(){
+    S.unsubs.forEach(function(f){ try { f(); } catch (e) {} });
+    S.unsubs = [];
+    S.pub = {}; S.adm = {}; S.players = []; S.bets = {}; S.myBets = null;
+    S.pubLoaded = false; S.seenSeq = null; S.pendingPlay = 0; S.formRound = -1; S.sel = null; S.dirty = false;
+    var db = S.db, loaded = false;
+    var timer = setTimeout(function(){ if (!loaded) note('データへの接続に時間がかかっています。表示が最新でない可能性があります。'); }, 10000);
+    function onErr(e){ note(e && e.code === 'revoked' ? '権限が変わりました。ページを開き直してください。' : 'データを読み込めませんでした。'); }
+    function mapOf(snap){ var m = {}; snap.docs.forEach(function(d){ if (d.exists) m[d.id] = d.data(); }); return m; }
+
+    S.unsubs.push(db.collection('public').onSnapshot(function(snap){
+      S.pub = mapOf(snap);
+      if (!snap.metadata.fromCache) { S.pubLoaded = true; loaded = true; clearTimeout(timer); if (!S.uid && !S.isAdmin) note('サインインすると参加できます。'); else note(''); }
+      render();
+    }, onErr));
+    S.unsubs.push(db.collection('players').onSnapshot(function(snap){
+      S.players = snap.docs.filter(function(d){ return d.exists; }).map(function(d){ return d.id; }); render();
+    }, onErr));
+    if (S.isAdmin) {
+      S.unsubs.push(db.collection('admin').onSnapshot(function(snap){ S.adm = mapOf(snap); render(); }, onErr));
+      S.unsubs.push(db.collection('bets').onSnapshot(function(snap){ S.bets = mapOf(snap); render(); }, onErr));
+    }
+    if (S.uid) S.unsubs.push(db.doc('bets/' + S.uid).onSnapshot(function(snap){ S.myBets = snap.exists ? snap.data() : null; render(); }, function(){}));
+  }
+
+  /* ---------- test play: in-memory store + bots ---------- */
+  var BOTS = [['bot1', 'さくら'], ['bot2', 'たろう'], ['bot3', 'みなみ'], ['bot4', 'けんじ'], ['bot5', 'あおい']];
+  var TEST_CFG = {title: NAME, chips: 12, lives: 3, rounds: [
+    {q:'好きな季節は?', o:[{n:'春', b:40}, {n:'秋', b:44}]},
+    {q:'朝ごはんはどっち派?', o:[{n:'ごはん', b:98}, {n:'パン', b:70}]},
+    {q:'旅行するならどっち?', o:[{n:'海', b:60}, {n:'山', b:58}]},
+    {q:'休日の過ごし方は?', o:[{n:'外出', b:96}, {n:'家', b:70}, {n:'友だちと会う', b:40}]},
+    {q:'よく飲むのはどれ?', o:[{n:'コーヒー', b:90}, {n:'お茶', b:93}, {n:'水', b:60}]}
+  ]};
+  function makeFake(onWrite){
+    var store = {}, ls = [];
+    function parent(p){ return p.split('/').slice(0, -1).join('/'); }
+    function snapDoc(p){ var d = store[p]; return {id: p.split('/').pop(), exists: d !== undefined, data: function(){ return d; }, metadata: {fromCache: false}}; }
+    function snapCol(c){
+      var docs = Object.keys(store).filter(function(k){ return parent(k) === c; }).sort().map(snapDoc);
+      return {docs: docs, size: docs.length, empty: !docs.length, metadata: {fromCache: false}, docChanges: function(){ return []; }};
+    }
+    function notify(){ ls.slice().forEach(function(f){ f(); }); }
+    function listen(f){ ls.push(f); setTimeout(f, 0); return function(){ ls = ls.filter(function(x){ return x !== f; }); }; }
+    function doc(p){
+      return {id: p.split('/').pop(), path: p,
+        get: function(){ return Promise.resolve(snapDoc(p)); },
+        set: function(d){ store[p] = JSON.parse(JSON.stringify(d)); setTimeout(notify, 0); if (onWrite) onWrite(p, store[p]); return Promise.resolve(); },
+        update: function(d){ store[p] = Object.assign({}, store[p], d); setTimeout(notify, 0); return Promise.resolve(); },
+        delete: function(){ delete store[p]; setTimeout(notify, 0); return Promise.resolve(); },
+        onSnapshot: function(cb){ return listen(function(){ cb(snapDoc(p)); }); }};
+    }
+    function col(c){
+      return {path: c, doc: function(id){ return doc(c + '/' + id); },
+        get: function(){ return Promise.resolve(snapCol(c)); },
+        onSnapshot: function(cb){ return listen(function(){ cb(snapCol(c)); }); }};
+    }
+    return {doc: doc, collection: col, store: store};
+  }
+  function scheduleBots(fake, n){
+    var cfg = normCfg(fake.store['admin/config']);
+    BOTS.forEach(function(bt, i){
+      setTimeout(function(){
+        var st = fake.store['public/state'];
+        if (!st || st.phase !== 'betting' || st.round !== n) return;
+        if (n === 3 && i === 3 && Math.random() < 0.6) return;
+        var cur = fake.store['bets/' + bt[0]];
+        var left = leftBefore(n, cfg.chips, cur), lo = minBet(n, left), hi = maxBet(n, left, capOf(cfg.chips));
+        if (!(left >= 1)) return;
+        var top = Math.min(hi, 6), c = lo + Math.floor(Math.pow(Math.random(), 1.6) * (top - lo + 1));
+        var o = LET[Math.floor(Math.random() * OPTN[n - 1])], r = Object.assign({}, cur && cur.r); r[n] = {o: o, n: c, at: Date.now() + i};
+        fake.doc('bets/' + bt[0]).set({r: r});
+      }, 600 + Math.random() * 2600);
+    });
+  }
+  function startTest(){
+    if (S.test || !S.real) return;
+    var fake = makeFake(function(path, data){ if (path === 'public/state' && data.phase === 'betting') scheduleBots(fake, data.round); });
+    fake.store['admin/config'] = JSON.parse(JSON.stringify(TEST_CFG));
+    fake.store['public/settings'] = {title: NAME, chips: TEST_CFG.chips, lives: TEST_CFG.lives};
+    fake.store['public/state'] = {phase: 'lobby', round: 0, seq: 0};
+    BOTS.forEach(function(bt, i){ fake.store['players/' + bt[0]] = {at: i + 1}; });
+    fake.store['players/you'] = {at: 99};
+    var names = {you: 'あなた'}; BOTS.forEach(function(bt){ names[bt[0]] = bt[1]; });
+    S.test = true; S.db = fake; S.uid = 'you'; S.isAdmin = true; S.canWrite = true; S.names = names;
+    S.user = {profiles: function(ids){ var o = {}; [].concat(ids).forEach(function(i){ o[i] = {id: i, name: names[i] || ''}; }); return Promise.resolve(o); }};
+    location.hash = '#admin';
+    subscribeAll(); render();
+  }
+  function stopTest(){
+    if (!S.test || !S.real) return;
+    S.test = false; S.db = S.real.db; S.user = S.real.user; S.uid = S.real.uid; S.isAdmin = S.real.isAdmin; S.canWrite = S.real.canWrite; S.names = {};
+    location.hash = '#admin';
+    subscribeAll(); render();
+  }
+  $('testStart').addEventListener('click', startTest);
+  $('testStop').addEventListener('click', stopTest);
+
+  init();
+})();
+</script>
+
+</body></html>
