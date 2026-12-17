@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>数字アンケート集計</title>
+<meta name="description" content="全5ラウンド、1人12チップを選択肢に配分するライブ投票。QRコードからスマホで参加できます。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+</head>
+<body>
+<main>
+  <header>
+    <h1>数字アンケート集計</h1>
+    <p class="sub">全5ラウンド。持ちチップは12枚です。</p>
+  </header>
+
+  <section class="panel" id="results" aria-live="polite" hidden>
+    <div class="label" id="rlabel">全員の合計（主催者にだけ表示）</div>
+    <div class="grand"><span class="n" id="grand">0</span><span class="u">チップ</span></div>
+    <div class="opts" id="opts"></div>
+    <p class="prog" id="prog"></p>
+    <div class="scroll"><table id="tbl"></table></div>
+  </section>
+
+  <section class="panel" id="vote" hidden>
+    <div class="status">
+      <div class="round" id="rnd">ラウンド 1<small>/ 5</small></div>
+      <div class="left">残り <b id="leftn">12</b> チップ</div>
+    </div>
+    <div class="chips" id="chips" aria-hidden="true"></div>
+    <p class="legend"><span>● 残り</span><span>◌ このラウンドで入れる</span><span>○ 使用済み</span></p>
+    <div id="form">
+      <div class="choices" id="choices" role="group" aria-label="選択肢"></div>
+      <p class="step" id="step">入れるチップ数</p>
+      <div class="pad" id="pad" role="group" aria-label="チップ数"></div>
+      <p class="final" id="final" hidden></p>
+      <button class="go" id="go" disabled>投票する</button>
+    </div>
+    <p class="msg" id="msg">読み込み中…</p>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <section class="panel" id="wait" hidden>
+    <div class="label">準備中</div>
+    <p class="wait">主催者が選択肢を準備しています。始まるまでこのままお待ちください。</p>
+  </section>
+
+  <section class="panel" id="setup" hidden>
+    <div class="label">主催者用: 設定と進行</div>
+    <div class="field"><label for="o0">選択肢 1</label><input id="o0" maxlength="40" placeholder="例: カレー"></div>
+    <div class="field"><label for="o1">選択肢 2</label><input id="o1" maxlength="40" placeholder="例: ラーメン"></div>
+    <div class="field"><label for="o2">選択肢 3（2択なら空欄）</label><input id="o2" maxlength="40" placeholder="例: そば"></div>
+    <p class="msg" id="smsg"></p>
+    <div class="row2">
+      <button class="go" id="save">この内容で開始</button>
+    </div>
+    <div class="row2">
+      <button class="ghost" id="next" hidden>次のラウンドへ</button>
+      <button class="danger" id="reset" hidden>最初からやり直す</button>
+    </div>
+    <div class="qrbox">
+      <div class="label">参加用QRコード（参加者に読み取ってもらいます）</div>
+      <canvas id="qr" width="220" height="220" aria-label="参加用QRコード"></canvas>
+      <p class="sub" id="qrurl"></p>
+    </div>
+  </section>
+
+  <section class="panel" id="login" hidden>
+    <div class="label">主催者ログイン</div>
+    <div class="field"><label for="em">メールアドレス</label><input id="em" type="email" autocomplete="username" inputmode="email"></div>
+    <div class="field"><label for="pw">パスワード</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <p class="msg" id="lmsg"></p>
+    <div class="row2"><button class="go" id="dologin">ログイン</button></div>
+  </section>
+
+  <footer class="foot">
+    <button class="linkbtn" id="adminToggle" type="button">主催者ログイン</button>
+    <button class="linkbtn" id="logout" type="button" hidden>主催者ログアウト</button>
+  </footer>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

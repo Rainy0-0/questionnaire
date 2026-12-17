@@ -1,0 +1,95 @@
+rules_version = '2';
+
+// データを守るのはこのルールです。ブラウザ側のコードを書き換えても、ここで弾かれます。
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // 主催者 = admins コレクションに自分のUIDの書類がある人（Firebaseコンソールから手動で作成）
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function pollConfig() {
+      return get(/databases/$(database)/documents/config/poll).data;
+    }
+
+    // 1ラウンド分の投票内容: 選択肢の番号(o)とチップ数(c)
+    function validEntry(e, c) {
+      return e is map
+        && e.keys().hasOnly(['o', 'c'])
+        && e.keys().hasAll(['o', 'c'])
+        && e.o is int && e.o >= 0 && e.o < c.options.size()
+        && e.c is int && e.c >= 1 && e.c <= 12
+        && (e.c <= 6 || c.round == 5);
+    }
+
+    // 5ラウンド分のチップ合計
+    function totalChips(r) {
+      return r.get('1', {'c': 0}).c
+        + r.get('2', {'c': 0}).c
+        + r.get('3', {'c': 0}).c
+        + r.get('4', {'c': 0}).c
+        + r.get('5', {'c': 0}).c;
+    }
+
+    // 投票の検証。oldR は更新前の rounds（新規作成なら空）
+    function validVote(d, oldR) {
+      let c = pollConfig();
+      return d.keys().hasOnly(['rounds', 'at'])
+        && d.keys().hasAll(['rounds', 'at'])
+        && d.at is number
+        && d.rounds is map
+        && c.closed == false
+        // 変更できるのは「いま進行中のラウンド」だけ（過去ラウンドは変更不可）
+        && d.rounds.diff(oldR).affectedKeys().hasOnly([c.roundKey])
+        && validEntry(d.rounds[c.roundKey], c)
+        // 持ちチップは12枚まで。残りラウンドで最低1枚ずつ残す
+        && totalChips(d.rounds) <= 7 + c.round
+        // 最終ラウンドは残りをすべて使い切る
+        && (c.round != 5 || totalChips(d.rounds) == 12);
+    }
+
+    function validConfig(d) {
+      return d.keys().hasOnly(['options', 'round', 'roundKey', 'closed'])
+        && d.keys().hasAll(['options', 'round', 'roundKey', 'closed'])
+        && d.options is list && d.options.size() >= 2 && d.options.size() <= 3
+        && d.round is int && d.round >= 1 && d.round <= 5
+        && ['1', '2', '3', '4', '5'][d.round - 1] == d.roundKey
+        && d.closed is bool;
+    }
+
+    // 主催者の登録簿: 本人だけが「自分が主催者か」を確認できる。書き込みは誰もできない
+    // （Firebaseコンソールからだけ作成します）
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // 選択肢・ラウンド進行: 全員が読める。書き込めるのは主催者だけ
+    match /config/poll {
+      allow read: if true;
+      allow create, update: if isAdmin() && validConfig(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // 投票: 参加者は「自分の書類」だけ読み書きできる。全員分の一覧を読めるのは主催者だけ
+    match /votes/{voterId} {
+      allow get: if signedIn() && (request.auth.uid == voterId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == voterId
+        && validVote(request.resource.data, {});
+      allow update: if signedIn() && request.auth.uid == voterId
+        && validVote(request.resource.data, resource.data.rounds);
+      allow delete: if isAdmin();
+    }
+
+    // それ以外はすべて拒否
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
